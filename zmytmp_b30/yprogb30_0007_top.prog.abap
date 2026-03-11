@@ -1,0 +1,37 @@
+*&---------------------------------------------------------------------*
+*& Include          YPROGB30_0005_TOP
+*&---------------------------------------------------------------------*
+TABLES: sscrfields.
+
+DATA : gs_flight TYPE dv_flights,
+      gv_mode TYPE C VALUE '1'.
+
+SELECTION-SCREEN BEGIN OF SCREEN 1100 AS SUBSCREEN.
+  SELECT-OPTIONS: so_car FOR gs_flight-carrid,
+                so_con FOR gs_flight-connid.
+
+  SELECTION-SCREEN SKIP 2.
+  SELECTION-SCREEN PUSHBUTTON pos_low(20) gv_text USER-COMMAND details.
+  SELECTION-SCREEN SKIP.
+  SELECTION-SCREEN BEGIN OF BLOCK bl_det WITH FRAME TITLE text-tld.
+    SELECT-OPTIONS:
+      so_start FOR gs_flight-cityfrom MODIF ID det,
+      so_dest FOR gs_flight-cityto MODIF ID det.
+  SELECTION-SCREEN END OF BLOCK bl_det.
+SELECTION-SCREEN END OF SCREEN 1100.
+
+SELECTION-SCREEN BEGIN OF SCREEN 1200 AS SUBSCREEN.
+  SELECT-OPTIONS: so_date FOR gs_flight-fldate.
+SELECTION-SCREEN END OF SCREEN 1200.
+
+SELECTION-SCREEN BEGIN OF SCREEN 1300 AS SUBSCREEN.
+  PARAMETERS: pa_rad1 RADIOBUTTON GROUP rad,
+              pa_rad2 RADIOBUTTON GROUP rad,
+              pa_rad3 RADIOBUTTON GROUP rad DEFAULT 'X'.
+SELECTION-SCREEN END OF SCREEN 1300.
+
+SELECTION-SCREEN BEGIN OF TABBED BLOCK tab_strip FOR 10 LINES.
+  SELECTION-SCREEN TAB (20) TEXT-tb1 USER-COMMAND comm1 DEFAULT SCREEN 1100.
+  SELECTION-SCREEN TAB (20) TEXT-tb2 USER-COMMAND comm2 DEFAULT SCREEN 1200.
+  SELECTION-SCREEN TAB (20) TEXT-tb3 USER-COMMAND comm3 DEFAULT SCREEN 1300.
+SELECTION-SCREEN END OF BLOCK tab_strip.

@@ -1,0 +1,3 @@
+sap.ui.define(["sap/ui/core/UIComponent","zuiprogb3002/model/models"],(e,t)=>{"use strict";return e.extend("zuiprogb3002.Component",{metadata:{manifest:"json",interfaces:["sap.ui.core.IAsyncContentCreation"]},init(){e.prototype.init.apply(this,arguments)+
+;this.setModel(t.createDeviceModel(),"device");this.getRouter().initialize()}})});                                                                                                                                                                             
+//# sourceMappingURL=Component.js.map                                                                                                                                                                                                                          

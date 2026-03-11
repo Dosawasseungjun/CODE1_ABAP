@@ -1,0 +1,147 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo : {
+        typeName: 'SFLIGHT Typename', // app title
+        typeNamePlural: 'Flight Plural',  // table title
+        title : { value: 'Carrid' },
+        description : { value: 'Planetype' }
+    },
+    presentationVariant: [{ -- 정렬
+        sortOrder: [{
+            by: 'Carrid',
+            direction: #DESC
+         }, {
+            by: 'Connid',
+            direction: #ASC
+          }]
+     }],
+     chart: [{
+        qualifier: 'RevenueChart',
+        title: '수익 현황',
+        chartType: #DONUT,
+        measures: [ 'CurrentRevenue' ],  // 현재 수익
+        measureAttributes: [{ measure: 'CurrentRevenue' ,
+                              asDataPoint: true -- DataPoint 설정을 사용하겠다
+                              }]
+      }]
+}
+annotate view ZSFLIGHT_CR_B30 with
+{
+
+  // Object page 세팅
+  @UI.facet: [{
+        id : 'SflightMainHeader',
+        purpose: #HEADER,
+        type: #FIELDGROUP_REFERENCE,
+        targetQualifier: 'HeaderFG',
+        label: 'Header Info',
+        position: 10
+   },{
+        id : 'SflightSeatsRemain',
+        purpose: #HEADER,
+        type: #DATAPOINT_REFERENCE,
+        targetQualifier: 'HeaderState',
+        position: 20
+   },{
+        id : 'SflightPercentage',
+        purpose: #HEADER,
+        type: #DATAPOINT_REFERENCE,
+        targetQualifier: 'HeaderPercent',
+        position: 30
+   },{
+        id : 'SflightHeader',
+        purpose: #STANDARD,
+        type: #IDENTIFICATION_REFERENCE,
+        targetQualifier: 'Identification1',
+        label: 'Flight Info',
+        position: 10
+   },{
+        id : 'SflightHeader_seats',
+        purpose: #STANDARD,
+        type: #IDENTIFICATION_REFERENCE,
+        targetQualifier: 'Identification2',
+        label: 'Flight Info - Seats',
+        position: 20
+   }, {
+        id : 'Booking',
+        purpose: #STANDARD,
+        type: #LINEITEM_REFERENCE,
+        label: 'Book',
+        position: 30,
+        targetElement: '_Item' // association 이름
+   }]
+
+  @UI:{ lineItem: [{ position: 10, label: 'Carrier' }],
+        selectionField: [{ position: 10 }],
+        fieldGroup: [{ qualifier: 'HeaderFG', label: 'Carrier', position: 10 }],
+        identification: [{ qualifier: 'Identification1' , position: 10}]}
+  //  @Consumption.filter : { selectionType: #SINGLE,
+  //          multipleSelections: false,
+  //          defaultValue: 'AZ'
+  //          }
+  //  @Consumption.valueHelpDefinition: [{ entity : { name: '서치헬프이름', element: '서치헬프 내의 필드명' } }]
+  Carrid;
+  @UI: {lineItem: [{ position: 20, label: '항공편' }],  
+  selectionField: [{ position: 20 }],
+  fieldGroup: [{ qualifier: 'HeaderFG', label: 'Connection', position: 20 }] 
+  }
+  Connid;
+  @UI : {lineItem: [{ position: 30, label: '비행일' }], fieldGroup: [{ qualifier: 'HeaderFG', label: 'flight date' , position: 30}]}
+  Fldate;
+  @UI.lineItem: [{ position: 40, label: '가격' }]
+  @UI.hidden: true
+  Price;
+  @UI : {lineItem: [{ position: 50, label: '통화키' }] ,  selectionField: [{ position: 11 }]}
+  @UI.hidden: true
+  Currency;
+  @UI : { lineItem: [{ position: 60, label: '항공기타입' }], selectionField: [{ position: 30 }]}
+  Planetype;
+  @UI : {lineItem: [{ position: 70, label: '최대좌석수' }], 
+         identification: [{ qualifier: 'Identification2', position: 20 }]}
+  Seatsmax;
+  @UI.lineItem: [{ position: 80, label: '예약좌석수' }]
+  @UI.identification: [{ qualifier: 'Identification2', position: 30, label: 'Economy remain' }]
+  Seatsocc;
+  @UI.lineItem: [{ position: 20, label: '항공편 이름' }]
+  Carrname;
+  @UI.hidden: true
+  Paymentsum;
+  @UI.identification: [{ qualifier: 'Identification2', position: 40, label: 'Economy remain' }]
+  SeatsmaxB;
+  @UI.identification: [{ qualifier: 'Identification2', position: 50, label: 'Economy remain' }]
+  SeatsoccB;
+  @UI.identification: [{ qualifier: 'Identification2', position: 60, label: 'Economy remain' }]
+  SeatsmaxF;
+  @UI.identification: [{ qualifier: 'Identification2', position: 70, label: 'Economy remain' }]
+  SeatsoccF;
+  @UI.identification: [{ qualifier: 'Identification2', position: 80, label: '잔여석' }]
+  @UI.lineItem: [{ position: 90, label: '잔여석', criticality: 'SeatsremainCriticality', criticalityRepresentation: #WITH_ICON}]
+  @UI.dataPoint : { title: '남은 좌석 수', qualifier: 'HeaderState', criticality: 'SeatsremainCriticality'}
+  Seatsremain;
+  @UI.identification: [{ qualifier: 'Identification2', position: 90, label: '잔여석 색상' }]
+  @UI.hidden: true
+  SeatsremainCriticality;
+  @UI : {
+    lineItem: [{ position: 100, label: '예약률(%)', type: #AS_DATAPOINT }],
+    dataPoint : { visualization: #PROGRESS, targetValue: 100, criticality: 'PercentageCriticality', 
+    qualifier: 'HeaderPercent', title: '예약률', description: '좌석수를 이용해 계산한 결과값'}  -- object에 들어가면 list에 안보임
+  }
+  Percentage;
+  @UI.hidden: true
+  PercentageCriticality;
+  @UI.hidden: true
+  PercentageCriticality2;
+  @UI: {
+   lineItem: [{ position: 110, label: '수익 달성도', type: #AS_CHART, valueQualifier: 'RevenueChart'}],
+   dataPoint : { targetValueElement: 'MaxRevenue' , 
+            forecastValue: 'CurrentRevenue', 
+            criticality: 'PercentageCriticality2' -- 색상제어 가능
+            }
+  }
+  CurrentRevenue;
+//  @UI: {
+//   lineItem: [{ position: 120, label: '만석시 수익', type: #AS_CHART}],
+//   hidden: true
+//  }
+//  MaxRevenue;
+}

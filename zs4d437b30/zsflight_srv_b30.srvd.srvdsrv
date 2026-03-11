@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition'
+define service ZSFLIGHT_SRV_B30 {
+  expose ZSFLIGHT_CR_B30 as Flight;
+  expose ZSBOOK_C_B30    as Item;
+}

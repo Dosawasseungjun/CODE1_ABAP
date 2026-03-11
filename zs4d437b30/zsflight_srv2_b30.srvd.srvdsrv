@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition 2'
+define service ZSFLIGHT_SRV2_B30 {
+  expose ZSFLIGHT_CR_B30;
+}

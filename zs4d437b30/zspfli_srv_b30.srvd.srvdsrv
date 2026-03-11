@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition - spfli'
+define service ZSPFLI_SRV_B30 {
+  expose ZSPFLI_CR_B30 as Spfli;
+}

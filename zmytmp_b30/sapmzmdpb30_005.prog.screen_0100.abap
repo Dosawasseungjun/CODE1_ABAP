@@ -1,0 +1,13 @@
+PROCESS BEFORE OUTPUT.
+ MODULE STATUS_0100.
+ MODULE SET_SCREEN.
+*
+PROCESS AFTER INPUT.
+ MODULE USER_COMMAND_0100.
+ MODULE EXIT AT EXIT-COMMAND.
+     "다중값 체크 : 값이 변경되었을 때!
+  CHAIN.
+    FIELD: sdyn_book-carrid, sdyn_book-connid, sdyn_book-fldate,
+sdyn_book-bookid
+    MODULE CHECK_INPUTS ON CHAIN-REQUEST.
+  ENDCHAIN.

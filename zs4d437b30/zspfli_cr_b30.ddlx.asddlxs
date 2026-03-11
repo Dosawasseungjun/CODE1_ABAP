@@ -1,0 +1,51 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo : {
+        typeName: 'SPFLI Detail', // app title
+        typeNamePlural: 'SPfli Table',  // table title
+        title : { value: 'Carrid' },
+        description : { value: 'Countryfr'}
+    }
+}
+annotate view ZSPFLI_CR_B30
+    with 
+{
+    @UI: {lineItem: [{ position: 10, label: '항공사' }],  selectionField: [{ position: 10 }]}
+    Carrid;
+    @UI: {lineItem: [{ position: 20, label: '항공편' }], selectionField: [{ position: 20 }]}
+    Connid;
+    @UI: {lineItem: [{ position: 30, label: '출발나라' }]}
+    Countryfr;
+    @EndUserText.label: '출발도시'
+    Cityfrom;
+    @EndUserText.label: '출발항공'
+    @UI: {lineItem: [{ position: 50 }], selectionField: [{ position: 30 }]}
+    Airpfrom;
+    @UI: {lineItem: [{ position: 40, label: '도착나라' }]}
+    Countryto;
+    @EndUserText.label: '도착도시'
+    Cityto;
+    @EndUserText.label: '도착항공'
+    @UI: {lineItem: [{ position: 70, label: '도착항공' }], selectionField: [{ position: 40}]}
+    Airpto;
+//    @UI: {lineItem: [{ position: 90, label: '비행시간' }]}
+//    Fltime;
+    @EndUserText.label: '출발시간'
+    Deptime;
+    @EndUserText.label: '도착시간'
+    Arrtime;
+    @EndUserText.label: '거리'
+    Distance;
+    @EndUserText.label: '거리단위'
+    Distid;
+    @EndUserText.label: '항공기종류'
+    Fltype;
+    @EndUserText.label: '기간'
+    Period;
+    @EndUserText.label: '출발항공 이름'
+    @UI: {lineItem: [{ position: 60 }], hidden: true}
+    Airfrname;
+    @EndUserText.label: '도착항공 이름'
+    @UI: {lineItem: [{ position: 80 }], hidden: true}
+    Airtoname;
+}

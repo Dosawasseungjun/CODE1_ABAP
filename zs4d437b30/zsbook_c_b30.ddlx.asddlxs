@@ -1,0 +1,67 @@
+@Metadata.layer: #CORE
+annotate view ZSBOOK_C_B30
+    with 
+{
+    @EndUserText.label: '항공기'
+    @UI:{ lineItem: [{ position: 10 }]}
+    Carrid;
+    @EndUserText.label: '항공편'
+    @UI:{ lineItem: [{ position: 20 }],  selectionField: [{ position: 10 }]}
+    Connid;
+    @EndUserText.label: '비행일'
+    @UI:{ lineItem: [{ position: 30 }]}
+    Fldate;
+    @EndUserText.label: '예약번호'
+    @UI:{ lineItem: [{ position: 40 }],  selectionField: [{ position: 20 }]}
+    Bookid;
+    @EndUserText.label: '고객번호'
+    @UI:{ lineItem: [{ position: 50 }],  selectionField: [{ position: 30 }]}
+    Customid;
+    @EndUserText.label: '고객타입'
+    @UI:{ lineItem: [{ position: 60 }]}
+    Custtype;
+    @EndUserText.label: '수하물 무게'
+    @UI:{ lineItem: [{ position: 70 }]}
+    Luggweight;
+    @EndUserText.label: '무게 단위'
+    @UI.hidden: true
+    Wunit;
+    @EndUserText.label: '등급'
+    @UI:{ lineItem: [{ position: 80 }]}
+    Class;
+    @EndUserText.label: '주문일'
+    @UI:{ lineItem: [{ position: 90 }]}
+    OrderDate;
+    
+    @EndUserText.label: '흡연여부'
+    Smoker;
+    @UI.hidden: true
+    Invoice;
+    @UI.hidden: true
+    Forcuram;
+    @UI.hidden: true
+    Forcurkey;
+    @UI.hidden: true
+    Loccuram;
+    @UI.hidden: true
+    Loccurkey;
+    @UI.hidden: true
+    Counter;
+    @EndUserText.label: '회사번호'
+    Agencynum;
+    @EndUserText.label: '취소여부'
+    Cancelled;
+    @EndUserText.label: '예약여부'
+    Reserved;
+    @UI.hidden: true
+    Passname;
+    @UI.hidden: true
+    Passform;
+    @UI.hidden: true
+    Passbirth;
+    /* Associations */
+    @UI.hidden: true
+    _Header;
+    
+    
+}
